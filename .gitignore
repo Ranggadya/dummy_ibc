@@ -1,0 +1,42 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+api/.env
+web/.env
+!.env.example
+!**/.env.example
+
+# Binaries & Executables
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/api/server.exe
+
+# Database Dumps (exclude migrations in deploy/db)
+*.sql
+!deploy/db/*.sql
+!deploy/db/**/*.sql
+
+# Confidential Data & Documents
+data/*.xlsx
+*.pdf
+
+# Logs
+*.log
+logs/
+
+# Frontend dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE & Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

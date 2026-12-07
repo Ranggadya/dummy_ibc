@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ibc-postgres
+    environment:
+      POSTGRES_USER: ibc
+      POSTGRES_PASSWORD: ibc123
+      POSTGRES_DB: ibc_center
+    ports:
+      - "5431:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  api:
+    build:
+      context: ./../api
+    container_name: ibc-api
+    environment:
+      DATABASE_URL: postgres://ibc:ibc123@db:5432/ibc_center?sslmode=disable  
+      IBC_FILE_DIR: /data/input
+      CSV_POLL_MS: "2000"   
+      PORT: "8000"
+      JWT_SECRET: "dev_secret"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./../data:/data/input   
+    depends_on:
+      - db
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  db_data:

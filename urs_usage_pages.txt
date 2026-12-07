@@ -1,0 +1,140 @@
+=== PAGE 12 ===
+         
+User  Requirement  Specification  
+Untuk  IBC  Tank  yang  sudah  dilakukan  pencucian  (moduwash),  akan  mengambil  Item  Code  dari  report  Moduwash  pada  Network  “10.177.15.130”  →  Folder  “Reports2”  untuk  report  dengan  format  judul  “Item  Code  ruah__No  Batch__IBC  Tank__Report1_NEW_Tanggal  Report  Terbentuk  (YYYYMMDD)_Waktu  Report  Terbentuk  (HHMMSSMSMS”  yang  menandakan  proses  moduwash.  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  12 / 34  
+ 
+
+
+=== PAGE 13 ===
+         
+User  Requirement  Specification  
+Weight  Batch  Reporter  Jumlah  bobot  produk  atau  material  yang  berada  di  dalam  IBC  Tank  Y  I  
+ Weight  akan  diambil  dari  item  “Weight”  pada  Batch  Reporter   
+Usage  Time  Batch  Reporter  
+Usage  Time  IBC  Tank:  -  Waktu  penggunaan  dihitung  sejak  pertama  kali  IBC  diisi  material  (kategori  “weight”  berubah  dari  0.00  kg  menjadi  >  0.00  kg)  -  Format  waktu:  DD:HH:MM:SS  (Hari:Jam:Menit:Detik)  -  Status  warna  hijau  menunjukkan  bahwa  penggunaan  IBC  masih  dalam  batas  waktu  5  hari  (clean)  
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  13 / 34  
+ 
+
+
+=== PAGE 14 ===
+         
+User  Requirement  Specification  
+  
+ Usage  time  akan  menggunakan  logic  waktu  dari  ketika  item  “Weight”  pada  Batch  Reporter  pertama  kali  berubah  dari  0.00  kg  menjadi  >  0.00  kg   →  hanya  untuk  produk/material  kategori  "campaign"  dengan  kode  item  ruah  yang  diawali  huruf  "P",  yaitu  PEBJ3  dan  PBSJ1  (selain  produk  ini  tidak  perlu  dilakukan  perhitungan  usage  time)    
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  14 / 34  
+ 
+
+
+=== PAGE 15 ===
+         
+User  Requirement  Specification  
+Cleaned  Batch  Reporter  Status  kebersihan  dari  IBC  Tank,  yaitu  “Clean”  atau  “Dirty”  Y  I  
+ Cleaned  akan  diambil  dari  item  “Cleaned”  pada  Batch  Reporter   
+Status  Batch  Reporter  
+Status  terdiri  dari:  -  Empty:  IBC  Kosong  -  Discharged:  Ruah  yang  sudah  selesai  proses  discharging  
+Y  I  
+ Status  diambil  dari  item  “Status”  pada  Batch  Reporter  dengan  status  “empty”  dan  “discharged”  untuk  IBC  Usage  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  15 / 34  
+ 
+
+
+=== PAGE 16 ===
+         
+User  Requirement  Specification  
+Notification  Batch  Reporter  
+Notifikasi  terkait  tindakan  lanjutan  penting  dari  IBC  Tank  yang  didasarkan  dari  kategori  kebersihan  cleaned,  status,  dan  weight.   -  Ready  to  use:  dari  kategori  kebersihan  “clean”,  status  “discharged”  dan  weight  “0.00”  yang  menandakan  IBC  sudah  selesai  proses  discharging/filling  dan  siap  untuk  digunakan  lagi  dalam  proses  batching.  -  Available  to  use:  IBC  dengan  status  “empty”  dan  weight  “0.00”  yang  menandakan  IBC  kosong  yang  sudah  dicleaning  dengan  proses  moduwash,  dan  siap  digunakan  jika  tidak  ada  IBC  bekas  discharged  lainnya  yang  tersedia.   
+Y  I  
+  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  16 / 34  
+ 
+
+
+=== PAGE 17 ===
+         
+User  Requirement  Specification  
+  
+  Notifikasi  terkait  tindakan  lanjutan  penting  dari  IBC  Tank  yang  didasarkan  dari  kategori  kebersihan  “cleaned”,  “status”,  dan  “weight”.    
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  17 / 34  
+ 
+
+
+=== PAGE 18 ===
+         
+User  Requirement  Specification  
+  Action  -  
+Action  terdiri  dari:  -  N  |  OK :  Tidak  dilakukan  swab,  dan  dalam  kondisi  baik  (tidak  rusak)  -  Y  |  OK :  telah  dilakukan  swab,  namun  dalam  kondisi  baik  -  N  |  NOK :  Tidak  dilakukan  swab,  namun  IBC  tidak  tersedia  ( unavailable )  -  Y  |  NOK :  telah  dilakukan  swab  dan  IBC  dalam  kondisi  tidak  tersedia  (unavailable)  
+ Jika  terdapat  IBC  yang  dilakukan  swab,  maka  perlu  dilakukan  Record  Swab  IBC  Tank  melalui  IBC  Center  pada  bagian  “Action  N“  Jika  IBC  digunakan  untuk  produk  baru  (weight  berubah  dari  0.00  menjadi  >  0.00),  maka:  -  Sistem  akan  otomatis  reset  ke  “N”  
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  18 / 34  
+ 
+
+
+=== PAGE 19 ===
+         
+User  Requirement  Specification  
+ Jika  terdapat  IBC  yang  tidak  tersedia  (dalam  perbaikan  dan  lainnya),  maka  perlu  dilakukan  Record  Unavailable  IBC  Tank  melalui  IBC  Center  pada  bagian  “Action  OK“  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  19 / 34  
+ 
+
+
+=== PAGE 20 ===
+         
+User  Requirement  Specification  
+Jika  IBC  sudah  tersedia  dan  bisa  digunakan  kembali,  maka  operator  mengganti  kembali  ke  “OK”  
+2.2  Cleaning  IBC  
+Syarat  cleaning  IBC:  -  Status  Kebersihan  "Dirty"   IBC  dengan  status  kebersihan  "dirty"  otomatis  membutuhkan  pencucian  ulang  sebelum  digunakan  kembali   -  Status  Kebersihan  "Clean",  namun  telah  mengalami  pengisian  material  (bukan  produk  “campaign”):  ●  IBC  dengan  status  "Clean"  yang  telah  mengalami  pengisian  material  (baik  material  minor  dengan  kode  item  awal  X,  kecuali  XEBJ3,  atau  material  ruah  dengan  kode  item  awal  P,  kecuali  PEBJ3  dan  PBSJ1)  akan  mengalami  perubahan  pada  nilai  weight  dari  0.00  kg  menjadi  angka  tertentu  (>  0.00  kg),  yang  menunjukkan  bahwa  IBC  telah  digunakan  meskipun  statusnya  tetap  tercatat  sebagai  “clean”.  ●  Status  Proses:  Setelah  pengisian  material,  status  IBC  tidak  akan  berubah  menjadi  "empty",  tetapi  akan  tetap  berada  dalam  status  proses,  baik  “discharged”  ataupun  “tipping  minor”.   ●  Pencucian  ulang  diperlukan:  Setelah  pengisian  material,  meskipun  statusnya  clean,  IBC  harus  dicuci  ulang  sebelum  digunakan  kembali,  karena  pengisian  material  dianggap  sebagai  pemakaian  yang  menyebabkan  IBC  menjadi  “dirty”.  Pencucian  ulang  ini  diperlukan  agar  IBC  dapat  digunakan  dalam  status  bersih  lagi.   
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  20 / 34  
+ 
+
+
+=== PAGE 21 ===
+         
+User  Requirement  Specification  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  21 / 34  
+ 
+
+
+=== PAGE 22 ===
+         
+User  Requirement  Specification  
+IBC  Tank  Batch  Reporter  
+Identitas  IBC  Tank  sesuai  dengan  penomoran  SCADA  yang  terkoneksi  dengan  batch  reporter   
+Y  I  
+IBC  Tank  akan  diambil  dari  item  “IBC  Tank”  pada  Batch  Reporter  
+Item  Code  Batch  Reporter  
+Kode  item  atau  material  yang  berada  atau  sebelumnya  berada  di  dalam  IBC  Tank  
+Y  I  
+Item  Code  akan  diambil  dari  item  “Item  Code”  pada  Batch  Reporter  (untuk  produk  yang  sedang  diproses)  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  22 / 34  
+ 
+
+
+=== PAGE 23 ===
+         
+User  Requirement  Specification  
+Untuk  IBC  Tank  yang  sudah  dilakukan  pencucian  (moduwash),  akan  mengambil  Item  Code  dari  report  Moduwash  pada  Network  “10.177.15.130”  →  Folder  “Reports2”  untuk  report  dengan  format  judul  “Item  Code  ruah__No  Batcth__IBC  Tank__Report1_NEW_Tanggal  Report  Terbentuk  (YYYYMMDD)_Waktu  Report  Terbentuk  (HHMMSSMSMS”  yang  menandakan  proses  moduwash.  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  23 / 34  
+ 
+
+

@@ -1,0 +1,794 @@
+=== PAGE 1 ===
+ User  Requirement  Specification  
+SPESIFIKASI  KEBUTUHAN  PENGGUNA  (SKP)  USER  REQUIREMENT  SPECIFICATION  (URS)  IBC  Center  URS  No.  :  URS3-25-SFT-PR-002  Tanggal  :  22  Mei  2025    LEMBAR  PERSETUJUAN  DOKUMEN  Pra-persetujuan  URS  ini  akan  menjadi  tanggung  jawab  bersama  dari  area  fungsional  berikut  ini.  AREA  FUNGSIONAL  NAMA  TANDA  TANGAN  TANGGAL  Disusun  oleh  :  
+SDP  RnD
+ 
+ Calista  luis     
+Production  Supervisor  (Process  Owner)  
+ Fidelia  Divanika  Kusumatmaja     
+Diperiksa  dan  disetujui  oleh  :  
+Production  Manager  
+(Process
+ 
+Owner
+ 
+Manager)
+ 
+ Michael  Wibawa  
+    
+ 
+QA  Supervisor  
+(Cikarang
+ 
+Site
+ 
+QA
+ 
+Supervisor
+ 
+-
+ 
+CSV)
+ 
+ Sthefanie  Muchtar     
+QA  Manager  
+(Cikarang
+ 
+Site
+ 
+QA
+ 
+Manager)
+ 
+ Dedi  Suherman    
+Manufacturing  Development  Supervisor  
+(System
+ 
+Owner)
+ 
+ Ferdinand  Natanael  S      
+Manufacturing  Development  Superintendent  
+(System
+ 
+Owner
+ 
+Manager)
+ 
+ Bharestu  Ressy  Rafsanzani    
+Cikarang  Site  Head  
+(Business
+ 
+Transformation
+ 
+BO
+ 
+Leader)
+ 
+ Hari  Wahyudi  
+    
+  
+ RIWAYAT  PERUBAHAN  DOKUMEN  Revisi  Perubahan  Disusun  oleh  Tanggal  00  URS  Baru  Fidelia  Divanika  Kusumatmaja  22  Mei  2025  
+ 
+ 
+   Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  1 / 34  
+ 
+
+
+=== PAGE 2 ===
+         
+User  Requirement  Specification  
+DAFTAR  ISI   
+A.  PENDAHULUAN ........................................................................................................................................ 3 1.  Latar  Belakang ....................................................................................................................................... 3 2.  Tujuan  dan  Manfaat ............................................................................................................................... 3 B.  GAMBARAN  UMUM  SISTEM .................................................................................................................... 3 1.  Ruang  Lingkup ....................................................................................................................................... 3 2.  Flow  Process ......................................................................................................................................... 4 C.  REQUIREMENTS ....................................................................................................................................... 5 1.  Functional  Requirements ....................................................................................................................... 5 2.  Technical  Requirements ....................................................................................................................... 31 3.  Interfaces ............................................................................................................................................. 31 4.  Non-functional  attributes ...................................................................................................................... 31 D.  OTHER  REQUIREMENTS ........................................................................................................................ 32 1.  ALCOA  requirements ........................................................................................................................... 32 E.  GLOSARIUM ............................................................................................................................................ 33  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  2 / 34  
+ 
+
+
+=== PAGE 3 ===
+         
+User  Requirement  Specification  
+A.  PENDAHULUAN  1.  Latar  Belakang  IBC  (Intermediate  Bulk  Container)  adalah  wadah  atau  tangki  yang  digunakan  untuk  menyimpan  dan  
+memindahkan
+ 
+material
+ 
+dalam
+ 
+jumlah
+ 
+besar
+ 
+pada
+ 
+proses
+ 
+produksi
+ 
+yang
+ 
+digunakan
+ 
+secara
+ 
+berulang.
+ 
+Namun,
+ 
+dalam
+ 
+operasional
+ 
+sehari-hari,
+ 
+masih
+ 
+terjadi
+ 
+kendala
+ 
+dalam
+ 
+pelacakan
+ 
+ketersediaan
+ 
+dan
+ 
+status
+ 
+IBC.
+ 
+Operator
+ 
+mengalami
+ 
+kesulitan
+ 
+dalam
+ 
+mengumpulkan
+ 
+informasi
+ 
+terkait
+ 
+IBC
+ 
+yang
+ 
+siap
+ 
+digunakan,
+ 
+masih
+ 
+dalam
+ 
+proses
+ 
+pencucian,
+ 
+dan
+ 
+antrian
+ 
+pencucian.
+ 
+Informasi
+ 
+ini
+ 
+biasa
+ 
+didapatkan
+ 
+operator
+ 
+melalui
+ 
+HMI
+ 
+dan
+ 
+juga
+ 
+report
+ 
+proses
+ 
+sebelumnya,
+ 
+sehingga
+ 
+terjadi
+ 
+peningkatan
+ 
+tack
+ 
+time
+ 
+untuk
+ 
+mencari
+ 
+data
+ 
+dan
+ 
+meningkatkan
+ 
+risiko
+ 
+kesalahan
+ 
+dalam
+ 
+pengambilan
+ 
+keputusan.
+ 
+ Untuk  mengatasi  tantangan  tersebut,  dikembangkanlah  IBC  Center,  sebuah  sistem  berbasis  web  
+yang
+ 
+dirancang
+ 
+untuk
+ 
+menampilkan
+ 
+informasi
+ 
+status
+ 
+IBC
+ 
+secara
+ 
+real-time
+ 
+dan
+ 
+terpusat.
+ 
+Sistem
+ 
+ini
+ 
+memungkinkan
+ 
+pengguna
+ 
+untuk
+ 
+melihat
+ 
+dengan
+ 
+mudah
+ 
+IBC
+ 
+mana
+ 
+yang
+ 
+siap
+ 
+pakai
+ 
+dan
+ 
+mana
+ 
+yang
+ 
+sedang
+ 
+menunggu
+ 
+pencucian
+ 
+dengan
+ 
+tampilan
+ 
+yang
+ 
+sederhana
+ 
+dan
+ 
+mudah
+ 
+digunakan.
+ 
+IBC
+ 
+Center
+ 
+terintegrasi
+ 
+dengan
+ 
+data
+ 
+dari
+ 
+Batch
+ 
+Reporter,
+ 
+sehingga
+ 
+informasi
+ 
+yang
+ 
+ditampilkan
+ 
+selalu
+ 
+akurat
+ 
+dan
+ 
+up
+ 
+to
+ 
+date,
+ 
+mendukung
+ 
+efisiensi
+ 
+kerja
+ 
+operator
+ 
+di
+ 
+lapangan.
+ Selain  mempermudah  pelacakan,  IBC  Center  juga  mencatat  riwayat  penggunaan  setiap  IBC,  
+sehingga
+ 
+operator
+ 
+tidak
+ 
+perlu
+ 
+lagi
+ 
+membuka
+ 
+laporan
+ 
+secara
+ 
+manual
+ 
+untuk
+ 
+mengetahui
+ 
+riwayat
+ 
+produk
+ 
+yang
+ 
+digunakan
+ 
+setiap
+ 
+IBC.
+ 
+Hal
+ 
+ini
+ 
+mendukung
+ 
+aspek
+ 
+traceability
+ 
+dan
+ 
+rotasi
+ 
+penggunaan
+ 
+yang
+ 
+lebih
+ 
+efisien.
+ 
+Penerapan
+ 
+sistem
+ 
+ini
+ 
+mendukung
+ 
+kelancaran
+ 
+produksi
+ 
+dengan
+ 
+alur
+ 
+kerja
+ 
+yang
+ 
+lebih
+ 
+terstruktur,
+ 
+visibilitas
+ 
+yang
+ 
+lebih
+ 
+baik,
+ 
+dan
+ 
+pengurangan
+ 
+waktu
+ 
+tidak
+ 
+produktif
+ 
+dalam
+ 
+pencarian
+ 
+IBC.
+ 
+ 
+2.  Tujuan  dan  Manfaat
+ 
+IBC  Center  dirancang  untuk  mempermudah  operator  dalam  memantau  status  dan  ketersediaan  IBC  
+secara
+ 
+real-time
+ 
+melalui
+ 
+sistem
+ 
+yang
+ 
+terpusat
+ 
+dan
+ 
+mudah
+ 
+digunakan.
+ 
+Sistem
+ 
+ini
+ 
+juga
+ 
+bertujuan
+ 
+untuk
+ 
+mengurangi
+ 
+waktu
+ 
+tunggu,
+ 
+menyederhanakan
+ 
+proses
+ 
+pencarian
+ 
+IBC,
+ 
+serta
+ 
+meningkatkan
+ 
+akurasi
+ 
+informasi
+ 
+dalam
+ 
+pengambilan
+ 
+keputusan
+ 
+di
+ 
+lini
+ 
+produksi.
+ 
+Selain
+ 
+itu,
+ 
+IBC
+ 
+Center
+ 
+mendukung
+ 
+pelacakan
+ 
+riwayat
+ 
+penggunaan
+ 
+IBC
+ 
+guna
+ 
+memastikan
+ 
+rotasi
+ 
+dan
+ 
+traceability
+ 
+berjalan
+ 
+lebih
+ 
+efektif.
+ 
+ 
+B.  GAMBARAN  UMUM  SISTEM  1.  Ruang  Lingkup  IBC  Center  memfasilitasi  pemantauan  IBC  di  area  produksi  melalui  dua  menu  utama,  yaitu  IBC  Usage  
+dan
+ 
+Cleaning
+ 
+IBC
+.
+ 
+Fitur
+ 
+ini
+ 
+memungkinkan
+ 
+pengguna
+ 
+untuk
+ 
+memantau
+ 
+ketersediaan
+ 
+IBC
+ 
+yang
+ 
+siap
+ 
+digunakan
+ 
+maupun
+ 
+yang
+ 
+memerlukan
+ 
+proses
+ 
+pencucian.
+ 
+Informasi
+ 
+yang
+ 
+ditampilkan
+ 
+mencakup
+ 
+nomor
+ 
+IBC,
+ 
+item
+ 
+code,
+ 
+berat,
+ 
+tanggal
+ 
+kadaluarsa,
+ 
+status
+ 
+kebersihan
+ 
+(
+clean
+ 
+status
+),
+ 
+status
+ 
+tahapan
+ 
+proses
+ 
+seperti
+ 
+tipping,
+ 
+dumping,
+ 
+batching,
+ 
+discharged,
+ 
+dan
+ 
+discharging,
+ 
+serta
+ 
+notifikasi
+ 
+terkait
+ 
+berbagai
+ 
+kondisi
+ 
+penting
+ 
+dari
+ 
+IBC.
+  Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  3 / 34  
+ 
+
+
+=== PAGE 4 ===
+         
+User  Requirement  Specification  
+2.
+ 
+Flow
+ 
+Process
+ 
+ Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  4 / 34  
+ 
+
+
+=== PAGE 5 ===
+ User  Requirement  Specification  
+C.  REQUIREMENTS  1.  Functional  Requirements  URS  ini  terbagi  menjadi  beberapa  tingkatan  ranking  sesuai  dengan  persyaratan  di  masing-masing  area  terhadap  bisnis  prosesnya,  sebagai  berikut:  ●  I  (Important)  :  Penting  (ketersediaan  fitur  tersebut  dalam  sistem  komputer  dapat  mempengaruhi  keberlangsungan/  kelancaran  proses  bisnis)  ●  D  (Demanded)  :  Diinginkan  (diharapkan  tersedia  fitur  tersebut  untuk  mendukung  kegiatan/  proses)   
+No  Tahapan  
+Informasi  yang  dibutuhkan  
+Sumber  Data  Requirement  GMP  Rank  
+1.  Login  
+1.1  
+Input  username  dan  password  
+Username  Key  In  
+Username  dengan  akun  yang  sudah  didaftarkan  oleh  Manufacturing  Development  (MD).  Hanya  user  yang  sudah  memiliki  akun  terdaftar  yang  dapat  masuk  ke  dalam  aplikasi.   
+Y  I  
+Password  Key  In  
+-  Password  yang  digunakan  adalah  password  saat  didaftarkan  oleh  MD  -  Login  feature  memiliki  sistem  auto-saved  username  dan  password  
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  5 / 34  
+ 
+
+
+=== PAGE 6 ===
+         
+User  Requirement  Specification  
+ 2.  User  /  Access  Level  
+2.1  User  Category  Role  &  department  Key  In  
+-  Hanya  akun  yang  didaftarkan  oleh  MD  yang  dapat  mengakses  aplikasi  -  Terdapat  fitur  untuk  disable  access  user  yang  sudah  tidak  bekerja  lagi  di  B7,  berdasarkan  inaktivasi  HRIS.  Deaktivasi  user  ini  tidak  boleh  menghilangkan  data/identitas  user  pada  previously  stored  documents/data  
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  6 / 34  
+ 
+
+
+=== PAGE 7 ===
+         
+User  Requirement  Specification  
+3.  Monitor  
+2.1  IBC  Usage  
+Rank  Batch  Reporter  
+Kriteria  Prioritas  Penggunaan  IBC  IBC  Tank  yang  dapat  digunakan  akan  diprioritaskan  berdasarkan  waktu  penggunaan  pertama  yang  paling  mendekati  tanggal  kadaluarsa  (Expired  Date)  IBC  lalu  kemudian  IBC  dengan  status  “empty”   Perhitungan  Expired  Date   Expired  Date  dihitung  5  hari  setelah  waktu  pertama  kali  berat  IBC  pada  kategori  “weight”  berubah  dari  0.00  menjadi  berat  material  >  0.00.  Perhitungan  ini  hanya  berlaku  untuk  produk/material  kategori  "campaign"  dengan  kode  item  ruah  yang  diawali  huruf  "P",  yaitu  PEBJ3  dan  PBSJ1  (selain  produk  ini  tidak  berlaku).   Syarat  IBC  Masuk  Rank  IBC  Usage  -  Hanya  IBC  dengan  status  kebersihan  "Clean"  dan  status  “discharged”  dan  “empty”   yang  akan  dipertimbangkan  dalam  perhitungan  prioritas  penggunaan.  -  IBC  dengan  status  “discharged”  dan  memiliki  usage  time  akan  diurutkan  berdasarkan  Expired  Date  terdekat  →  Rank  berisi  angka  (misal:  1,  2,  3  dll)  -  IBC  dengan  status  “empty”  akan  ditampilkan  setelahnya,  tanpa  urutan  berdasarkan  usage  time  →  Rank  =  -   
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  7 / 34  
+ 
+
+
+=== PAGE 8 ===
+         
+User  Requirement  Specification  
+ Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  8 / 34  
+ 
+
+
+=== PAGE 9 ===
+         
+User  Requirement  Specification  
+  
+ Rank  mengambil  data  dari  status  kebersihan  “Clean”  dan  status  “Discharged”  dan  “Empty”  dari  Batch  Reporter   
+IBC  Tank  Batch  Reporter  
+Identitas  IBC  Tank  sesuai  dengan  penomoran  SCADA  yang  terkoneksi  dengan  batch  reporter   
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  9 / 34  
+ 
+
+
+=== PAGE 10 ===
+         
+User  Requirement  Specification  
+IBC  Tank  akan  diambil  dari  item  “IBC  Tank”  pada  Batch  Reporter  
+Item  Code  
+Batch  Reporter  dan  report  moduwash  
+Kode  item  atau  material  yang:  -  Saat  ini  berada  di  dalam  IBC  Tank  →  diambil  dari  data  Batch  Reporter  -  Sebelumnya  berada  di  dalam  IBC  Tank  (sebelum  dilakukan  pencucian)  →  diambil  dari  data  report  Moduwash  Setiap  item  code  memiliki  warna  yang  berbeda-beda   Minor  Ruah  Warna  
+XEBJ3  PEBJ3  #ffed00  
+XBSJ1  PBSJ1  #62bcc8  
+XEGA2  PEGA2  #cb6ce6  
+Y  I  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  10 / 34  
+ 
+
+
+=== PAGE 11 ===
+         
+User  Requirement  Specification  
+XEMA2  PEMA2  #87cb28  
+XENT1  PENT1  #ffff93  
+XEOM1  PEOM1  #ff9900  
+XEGM1  PEGM1  #ff08c9  
+XEBK1  PEBK1  #ff5400  
+2AS006000J  #dadee0  
+2AC006000J  #dadee0  
+2AS012000  #dadee0   Item  Code  akan  diambil  dari  item  “Item  Code”  pada  Batch  Reporter  (untuk  produk  yang  sedang  diproses)  
+  
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  11 / 34  
+ 
+
+
+=== PAGE 12 ===
+         
+User  Requirement  Specification  
+Untuk  IBC  Tank  yang  sudah  dilakukan  pencucian  (moduwash),  akan  mengambil  Item  Code  dari  report  Moduwash  pada  Network  “10.177.15.130”  →  Folder  “Reports2”  untuk  report  dengan  format  judul  “Item  Code  ruah__No  Batch__IBC  Tank__Report1_NEW_Tanggal  Report  Terbentuk  (YYYYMMDD)_Waktu  Report  Terbentuk  (HHMMSSMSMS”  yang  menandakan  proses  moduwash.  
+ 
+Lampiran  1  –  WI-QO-QO-1007.00   Dokumen  ini  telah  ditandatangani  secara  elektronik  menggunakan  aplikasi  FUPD  Online  dengan  melampirkan  lembar  persetujuan  elektronik  milik  PT.  Bintang  Toedjoe  (A  Kalbe  Company)   
+Halaman  :  12 / 34  
+ 
+
+

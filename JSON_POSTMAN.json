@@ -1,0 +1,1670 @@
+{
+  "info": {
+    "_postman_id": "a3654d5f-fcf5-45c4-b6f4-4e0cf0949389",
+    "name": "IBC Center API Collection",
+    "description": "Postman Collection lengkap untuk pengujian backend API IBC Center (Go Fiber v2 + PostgreSQL 16).\nMendukung otomatisasi token JWT, pengujian hak akses berbasis peran (RBAC), skrip assertion pm.test pada setiap request, dan folder uji kasus negatif.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string",
+      "description": "Token JWT akun Administrator"
+    },
+    {
+      "key": "token_operator",
+      "value": "",
+      "type": "string",
+      "description": "Token JWT akun Operator"
+    },
+    {
+      "key": "token_viewer",
+      "value": "",
+      "type": "string",
+      "description": "Token JWT akun All Users (Viewer)"
+    },
+    {
+      "key": "test_user_id",
+      "value": "a0000000-0000-0000-0000-000000000001",
+      "type": "string",
+      "description": "Placeholder UUID akun pengguna (users.id bertipe UUID)"
+    },
+    {
+      "key": "test_product_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "test_swab_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "test_unavail_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "test_audit_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "test_ibc_no",
+      "value": "IBC-001",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Health & System",
+      "item": [
+        {
+          "name": "Health Check (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Status field is ok\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.status).to.eql(\"ok\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Memeriksa status hidup server API (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Healthz (Text)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Body string is ok\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"ok\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/healthz",
+              "host": ["{{base_url}}"],
+              "path": ["healthz"]
+            },
+            "description": "Liveness probe sederhana (mengembalikan 200 OK teks 'ok')."
+          }
+        },
+        {
+          "name": "Database Time Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"db_time property exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"db_time\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dbtime",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "dbtime"]
+            },
+            "description": "Memverifikasi konektivitas query SELECT NOW() ke PostgreSQL (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Secure Ping (Protected)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Pong property is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.pong).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/secure/ping",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "secure", "ping"]
+            },
+            "description": "Endpoint uji coba verifikasi token JWT aktif (mengembalikan 200 OK)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Authentication",
+      "item": [
+        {
+          "name": "Login (Auto-set Access Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Token exists and saved to collectionVariables\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"access_token\");",
+                  "    pm.collectionVariables.set(\"access_token\", json.access_token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password_anda\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            },
+            "description": "Login pengguna. Test script otomatis menyimpan token ke variabel 'access_token' (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Get Current User Profile (Me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"User object returned\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"user\");",
+                  "    pm.expect(json.user).to.have.property(\"username\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me"]
+            },
+            "description": "Mengambil informasi profil akun yang sedang login (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Refreshed access_token returned\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"access_token\");",
+                  "    pm.collectionVariables.set(\"access_token\", json.access_token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "refresh"]
+            },
+            "description": "Memperbarui access token melalui cookie ibc_refresh (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "logout"]
+            },
+            "description": "Menghapus cookie ibc_refresh dan mengembalikan status 204 No Content."
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Admin - User Management",
+      "item": [
+        {
+          "name": "List Users (Admin Only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "    pm.expect(Array.isArray(json.items)).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users"]
+            },
+            "description": "Mengambil seluruh daftar akun pengguna (khusus peran administrator, mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Create User (Admin Only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Created user object has UUID id\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\");",
+                  "    pm.expect(json).to.have.property(\"username\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"operator_postman\",\n  \"password\": \"password123\",\n  \"full_name\": \"Operator Postman Test\",\n  \"email\": \"operator_postman@example.com\",\n  \"user_group\": \"Production\",\n  \"area\": \"Granulasi\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users"]
+            },
+            "description": "Membuat akun pengguna baru (mengembalikan 201 Created)."
+          }
+        },
+        {
+          "name": "Update User Status (Enable/Disable)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ok property is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users/{{test_user_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users", "{{test_user_id}}", "status"]
+            },
+            "description": "Mengubah status aktif pengguna (mengembalikan 200 OK)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Master Products",
+      "item": [
+        {
+          "name": "List Master Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products?include_inactive=false",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products"],
+              "query": [
+                {
+                  "key": "include_inactive",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": "Mengambil daftar master produk (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Get Product Detail by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Item property exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"item\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/{{test_product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "{{test_product_id}}"]
+            },
+            "description": "Detail master produk berdasarkan ID (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Create Master Product (Editor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Ok property is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "    pm.expect(json).to.have.property(\"data\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bulk_code\": \"PEBJ9\",\n  \"minor_code\": \"XEBJ9\",\n  \"product_name\": \"Produk Ruah PEBJ9 / Minor XEBJ9\",\n  \"is_campaign\": true,\n  \"campaign_hold_hours\": 120,\n  \"badge_color\": \"#ffed00\",\n  \"description\": \"Produk formula kampanye uji Postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "products"]
+            },
+            "description": "Menambahkan formula master produk baru (mengembalikan 201 Created)."
+          }
+        },
+        {
+          "name": "Update Master Product (Editor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ok property is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bulk_code\": \"PEBJ9\",\n  \"minor_code\": \"XEBJ9\",\n  \"product_name\": \"Produk Ruah PEBJ9 Revisi\",\n  \"is_campaign\": true,\n  \"campaign_hold_hours\": 120,\n  \"badge_color\": \"#62bcc8\",\n  \"description\": \"Pembaruan warna badge\",\n  \"reason\": \"Perubahan standar spesifikasi\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/products/{{test_product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "products", "{{test_product_id}}"]
+            },
+            "description": "Memperbarui master produk (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Toggle Product Status (Discontinue/Reactivate)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ok property is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Penonaktifan produk uji Postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/products/{{test_product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "products", "{{test_product_id}}"]
+            },
+            "description": "Mengubah status is_active produk master (mengembalikan 200 OK)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. IBC Tank Allocation",
+      "item": [
+        {
+          "name": "Allocate IBC Tank (Supervisor/Editor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Allocation succeeded\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ibc_no\": \"{{test_ibc_no}}\",\n  \"product_code\": \"PEBJ3\",\n  \"batch_no\": \"B26001\",\n  \"notes\": \"Alokasi penugasan pengisian via Postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/allocate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "allocate"]
+            },
+            "description": "Menugaskan alokasi produk pada tangki IBC (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Cancel Allocation (Unallocate)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Unallocate ok is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ibc_no\": \"{{test_ibc_no}}\",\n  \"reason\": \"Pembatalan alokasi uji coba Postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/unallocate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "unallocate"]
+            },
+            "description": "Membatalkan alokasi tangki IBC (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "List Allocations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array returned\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/allocations?status=ALLOCATED",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "allocations"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ALLOCATED"
+                }
+              ]
+            },
+            "description": "Mengambil riwayat alokasi tangki (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Get Active Allocation by IBC No",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK or 404\", function () {",
+                  "    pm.expect([200, 404]).to.include(pm.response.code);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/allocations/{{test_ibc_no}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "allocations", "{{test_ibc_no}}"]
+            },
+            "description": "Detail alokasi aktif tangki tertentu (mengembalikan 200 OK jika ada, atau 404 jika tidak ada alokasi aktif)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. IBC Monitoring & Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Dashboard metrics exist\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"ready_to_use\");",
+                  "    pm.expect(json).to.have.property(\"available_to_use\");",
+                  "    pm.expect(json).to.have.property(\"ibc_total\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "dashboard"]
+            },
+            "description": "Ringkasan metrik status operasional IBC untuk kartu dashboard (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "IBC Usage (Realtime Monitoring)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Tank items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/usage",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "usage"]
+            },
+            "description": "Seluruh data operasional tangki IBC, bobot, status, swab, dan alokasi (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Cleaning IBC (Clean Hold Time 14 Hari)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Cleaning items returned\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/cleaning",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "cleaning"]
+            },
+            "description": "Data status masa simpan bersih (Clean Hold Time) dan prev_item_code (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Export IBC Usage to Excel (.xlsx)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Content-Type is Excel spreadsheet\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"spreadsheetml.sheet\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/export",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "export"]
+            },
+            "description": "Mengunduh berkas laporan pemakaian IBC dalam format Excel (.xlsx) (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Get IBC Total from Batch Reporter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK or 502\", function () {",
+                  "    pm.expect([200, 502]).to.include(pm.response.code);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/ibc-total",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "ibc-total"]
+            },
+            "description": "Total tangki dari Batch Reporter eksternal (mengembalikan 200 OK jika terhubung, 502 jika host Batch Reporter unreachable)."
+          }
+        },
+        {
+          "name": "Test Publish SSE Message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ok is true\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.ok).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/test-publish",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "test-publish"]
+            },
+            "description": "Mengirim pesan siaran uji coba ke SSE channel (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Connect SSE Stream",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/stream/ibc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "stream", "ibc"]
+            },
+            "description": "Membuka koneksi streaming Server-Sent Events realtime (mengembalikan 200 OK)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Swab Management",
+      "item": [
+        {
+          "name": "Record Swab (Operator/Editor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ibc_no\": \"{{test_ibc_no}}\",\n  \"swab_date\": \"2026-11-20\",\n  \"remark\": \"Pengambilan sampel swab rutin granulasi via Postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/record-swab",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "record-swab"]
+            },
+            "description": "Mencatat hasil swab tangki dan menyetel swab_flag='Y' (mengembalikan 204 No Content)."
+          }
+        },
+        {
+          "name": "List Swab History",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/swab-history?ibc_no={{test_ibc_no}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "swab-history"],
+              "query": [
+                {
+                  "key": "ibc_no",
+                  "value": "{{test_ibc_no}}"
+                }
+              ]
+            },
+            "description": "Mengambil log riwayat uji swab sampling tangki (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Update Swab History Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"swab_date\": \"2026-11-20\",\n  \"remark\": \"Revisi catatan hasil swab laboratorium\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/swab-history/{{test_swab_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "swab-history", "{{test_swab_id}}"]
+            },
+            "description": "Menyunting entri tanggal atau keterangan riwayat swab (mengembalikan 204 No Content)."
+          }
+        },
+        {
+          "name": "Delete Swab History Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/swab-history/{{test_swab_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "swab-history", "{{test_swab_id}}"]
+            },
+            "description": "Menghapus entri riwayat swab (mengembalikan 204 No Content)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Availability Management (Tangki Rusak)",
+      "item": [
+        {
+          "name": "Record Unavailable (Mark Damaged)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ibc_no\": \"{{test_ibc_no}}\",\n  \"status\": \"NOK\",\n  \"remark\": \"Klep pengeluaran bocor, perlu perbaikan maintenance\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/record-unavailable",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "record-unavailable"]
+            },
+            "description": "Menandai tangki rusak/tidak tersedia (avail_flag='NOK', mengembalikan 204 No Content)."
+          }
+        },
+        {
+          "name": "List Unavailable History",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/unavail-history?ibc_no={{test_ibc_no}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "unavail-history"],
+              "query": [
+                {
+                  "key": "ibc_no",
+                  "value": "{{test_ibc_no}}"
+                }
+              ]
+            },
+            "description": "Mengambil log riwayat pelaporan tangki tidak tersedia/rusak (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Update Unavailable History (Restore/Update)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"OK\",\n  \"remark\": \"Perbaikan klep selesai, tangki kembali normal\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/unavail-history/{{test_unavail_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "unavail-history", "{{test_unavail_id}}"]
+            },
+            "description": "Menyunting status kerusakan atau memulihkan tangki ke 'OK' (mengembalikan 204 No Content)."
+          }
+        },
+        {
+          "name": "Delete Unavailable History Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/unavail-history/{{test_unavail_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "unavail-history", "{{test_unavail_id}}"]
+            },
+            "description": "Menghapus entri riwayat kerusakan tangki (mengembalikan 204 No Content)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "09. Audit Trail (Admin Only)",
+      "item": [
+        {
+          "name": "List Audit Trail (Paginated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-trail?limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "audit-trail"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Mengambil log audit trail sistem berpaginasi (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Filter Audit Trail by Criteria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Items array exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"items\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-trail?module=IBC_USAGE&action=RECORD_SWAB&limit=25",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "audit-trail"],
+              "query": [
+                {
+                  "key": "module",
+                  "value": "IBC_USAGE"
+                },
+                {
+                  "key": "action",
+                  "value": "RECORD_SWAB"
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                }
+              ]
+            },
+            "description": "Pencarian server-side rekaman audit trail dengan filter modul dan jenis aksi (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Get Audit Trail Detail by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Item property exists\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"item\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-trail/{{test_audit_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "audit-trail", "{{test_audit_id}}"]
+            },
+            "description": "Detail rekaman audit trail beserta snapshot JSON before_value dan after_value (mengembalikan 200 OK)."
+          }
+        },
+        {
+          "name": "Export Audit Trail to CSV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Content-Type is text/csv\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/csv\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-trail/export",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "audit-trail", "export"]
+            },
+            "description": "Mengunduh seluruh berkas ekspor audit trail dalam format CSV (mengembalikan 200 OK)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Negative & Access Control",
+      "description": "Kumpulan pengujian kasus negatif dan kontrol akses berbasis peran (RBAC) untuk memverifikasi proteksi keamanan endpoint.",
+      "item": [
+        {
+          "name": "1. Login Password Salah (Expect 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401 Unauthorized\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test(\"Error message indicates invalid credentials\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"invalid credentials\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password_yang_salah\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            },
+            "description": "Pengujian autentikasi gagal dengan kata sandi yang salah. Handler mengembalikan HTTP 401 Unauthorized ('invalid credentials')."
+          }
+        },
+        {
+          "name": "2. Akses Endpoint Terlindungi Tanpa Token (Expect 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401 Unauthorized\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test(\"Error message indicates missing access token\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"missing access token\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me"]
+            },
+            "description": "Pengujian pemanggilan endpoint terproteksi tanpa header Authorization Bearer. Middleware JWTAuth mengembalikan HTTP 401 Unauthorized ('missing access token')."
+          }
+        },
+        {
+          "name": "3. Operator ke /admin/users (Expect 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 403 Forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test(\"Error indicates admin access required\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.error).to.eql(\"forbidden: admin access required\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_operator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users"]
+            },
+            "description": "Pengujian otorisasi peran operator mengakses modul manajemen user admin. Middleware requireAdmin mengembalikan HTTP 403 Forbidden ('forbidden: admin access required')."
+          }
+        },
+        {
+          "name": "4. Operator ke /admin/audit-trail (Expect 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 403 Forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test(\"Error indicates admin access required\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.error).to.eql(\"forbidden: admin access required\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_operator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-trail",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "audit-trail"]
+            },
+            "description": "Pengujian otorisasi peran operator mengakses modul audit trail. Middleware requireAdmin mengembalikan HTTP 403 Forbidden ('forbidden: admin access required')."
+          }
+        },
+        {
+          "name": "5. All Users (Viewer) ke /ibc/record-swab (Expect 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 403 Forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test(\"Error indicates editor access required\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json.error).to.eql(\"forbidden: editor access required\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_viewer}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ibc_no\": \"{{test_ibc_no}}\",\n  \"swab_date\": \"2026-11-20\",\n  \"remark\": \"Upaya pencatatan swab oleh akun peran viewer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ibc/record-swab",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ibc", "record-swab"]
+            },
+            "description": "Pengujian otorisasi peran all_users (viewer) melakukan pencatatan swab. Middleware requireEditor menolak dan mengembalikan HTTP 403 Forbidden ('forbidden: editor access required')."
+          }
+        },
+        {
+          "name": "6. Buat User Username Ganda (Expect 500)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 500 Internal Server Error (Unique Constraint Violation)\", function () {",
+                  "    pm.response.to.have.status(500);",
+                  "});",
+                  "pm.test(\"Response contains unique constraint error detail\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"error\");",
+                  "    pm.expect(json.error).to.include(\"duplicate key\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\",\n  \"full_name\": \"Admin Duplikat Uji Coba\",\n  \"email\": \"admin_dup@example.com\",\n  \"user_group\": \"IT\",\n  \"area\": \"Office\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "users"]
+            },
+            "description": "Pengujian pembuatan pengguna dengan username yang sudah terdaftar ('admin'). Karena handler tidak menangani constraint code PostgreSQL secara khusus, error duplikat unique key 'users_username_key' mengembalikan status aktual HTTP 500 Internal Server Error."
+          }
+        }
+      ]
+    }
+  ]
+}

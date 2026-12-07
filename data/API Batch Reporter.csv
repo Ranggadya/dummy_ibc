@@ -1,0 +1,163 @@
+id	group_id	group_name	path	description
+005eb519-f88c-4233-bfbb-e2d240bdf13e	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/update-material-carbonate	Monitor IBC Tank Update Carbonate
+01d71293-06e1-4bc5-b67a-0855b05f4f65	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/dumping-release/set-option	Dumping Release set option
+01dce860-bf26-4232-bfc2-6036ec4bb3f5	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-dumping	Report Dumping (Tipping Main and Other) Export Spreadsheet
+02255fbc-af58-4746-ba0c-a02feb2aab4f	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-lead-time	Report Lead Time Export Spreadsheet
+075b6db4-3af6-43df-90ac-4b5da437c78b	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/get-staging-info	Get Staging Info
+0825bab7-1156-4037-8d70-799fef1f8442	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-tipping	Report Tipping Minor Export Spreadsheet
+0b1845a6-7496-4d7d-a7ca-c5b9f2dc2b55	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/lead-time	Report Lead Time Datatable
+0b984392-f9e8-4501-965c-15558506621f	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/group-menus/active-menu	Group Menu Active User Menu
+1113c8c3-f05e-46b0-aa66-64a924b6fc52	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/group-menus/active-menu	Group Menu Active User Menu
+11c63e69-5afe-4acd-b06d-a5ab51b2965b	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-lead-time	Report Lead Time Export Spreadsheet
+18c3b89a-0b6f-4275-bdea-6db3221c64b3	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/discharge-get-empty-preset-time-sv002	Get Discharge Line Inlet Valve
+19557711-865a-47cf-a7da-6c4b7e46a49f	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users/delete	Users Delete
+19d137fc-f92a-4e3a-bd45-84e18b7e92f5	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/discharge-get-empty-preset-time-sv002	Get Discharge Line Inlet Valve
+1abde250-d0e8-48eb-bb31-e22f5690ab49	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/select-fg-code	Select FG Code
+1d5a7f4e-2530-4c76-be1f-2555d47ab848	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/disable-staging	Internal Disable Blending Staging
+1f36f2ad-6e2f-452c-9395-568d168f514b	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/disable-staging	Internal Disable Staging
+20878582-55a3-49a1-8c38-99df6c6bbc39	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/select-bulk-code	Select Bulk Code
+21d34b63-0fa0-458f-9884-0458716add22	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/manual-staging	Manually Stage Blending Pending Job
+22c77e0a-637e-48d3-8228-2f153c63374f	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-batching-discharging	Report Batch Discharge Export Spreadsheet
+240f2b87-0e62-48e9-b148-10904151c77a	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/select-discharge-line	Select Discharge Line
+24a4ca9a-bfc2-48fa-b7cb-02c34d9362df	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/dumping	Report Dumping (Tipping Main and Other) Datatable
+2790bdf6-75e6-4bf7-b24e-3ea3d317d203	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/material-anomaly	Report Material Anomaly Datatable
+2e2006e8-b3b6-4d50-b8b4-faacebfb7d83	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-lead-time	Report Lead Time Export Spreadsheet
+2fb6822e-dd8f-4616-a136-5926791ba31d	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/exclude-pending-job	Exclude Blending Pending Job
+31e1fa08-b6d6-4387-a9c2-6a5a27fc3a71	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/export-ibc-tank	Monitor IBC Tank Export Spreadsheet
+3218b7df-c5a3-4c74-ad16-9ca5cbdebbe9	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/select-item-code-minor	Select Item Code Minor
+34346b56-f9e3-4345-bf67-7e0a90aa20ea	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/lead-time	Report Lead Time Datatable
+351e5adf-e5b1-46e5-99ba-425900249305	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/select-item-code-minor	Select Item Code Minor
+35c7c2b0-fa65-4014-b6ca-2a3a025d21d6	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/select-discharge-line	Select Discharge Line
+38107af8-3aa5-4851-9d0a-6a75b3b0a52c	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/group-menus/active-menu	Group Menu Active User Menu
+381a3920-cad4-4bde-986a-3401bd9aaea3	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/lead-time	Report Lead Time Datatable
+381a9f29-3f5d-44cf-8924-386ac0a6657a	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-material-anomaly	Report Material Anomaly Export Spreadsheet
+38990626-7bcb-4bb6-b035-cef33b987b1e	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/get-material-anomaly	Monitor IBC Tank Get Material Anomaly
+398ed44a-39be-44df-9f5a-46325bb989f8	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/discharge-set-inlet-valve	Set Discharge Line Inlet Valve
+39916ec4-86b1-486f-a9d3-0922b631354f	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/select-fg-code	Select FG Code
+3bc3b6d6-21b7-4cda-93fa-0986cd178f79	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/update-material-carbonate	Monitor IBC Tank Update Carbonate
+3d0bd8f4-b189-46ec-9a02-721afb224eb8	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/exclude-all-new-pending-job	Exclude All New Blending Pending Job
+3f9283a2-8a1a-4c50-9088-a056416eec92	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/discharge-set-inlet-valve	Set Discharge Line Inlet Valve
+3fbf3155-5a2e-41d9-bd49-ff1843134461	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/create-material-anomaly	Monitor IBC Tank Create Material Anomaly
+43318919-51ca-40de-a0ba-aa60f93faeee	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/pending-job	Portal Blending Pending Job Datatable
+447e6dc8-520e-46cb-8989-c630a829f295	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-material-anomaly	Report Material Anomaly Export Spreadsheet
+451e8e5f-dc3d-4028-99fc-7ba4e8c1f8b3	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/update-material-anomaly	Monitor IBC Tank Update Material Anomaly
+4574ccac-4dbf-41e6-a2fe-61e7f391d054	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/get-material-anomaly	Monitor IBC Tank Get Material Anomaly
+4630f320-2d87-49c2-a0b3-fd503a10d15d	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/auth	Auth Validate
+4757dae6-2a92-4907-aa7c-91d1137028f1	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-dumping	Report Dumping (Tipping Main and Other) Export Spreadsheet
+47737e9e-5e86-459d-bbb0-d119e797aa0b	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/tipping	Report Tipping Minor Datatable
+47c92d60-d19f-4cea-8bee-409c12da3bc1	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/material-carbonate	Report Material Carbonate Datatable
+48526a55-189d-442f-9501-4875959086e9	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/discharge-get-inlet-valve	Get Discharge Line Inlet Valve
+48c6b8b1-f916-4a5b-a70d-d00953e0b443	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/discharge-get-inlet-valve	Get Discharge Line Inlet Valve
+4ce2235f-50f9-4c6b-89e8-c57e8796e461	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/get-material-carbonate	Monitor IBC Tank Get Carbonate
+4d5f092a-124d-4981-b2f5-386839e9a7d3	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/lead-time	Report Lead Time Datatable
+4ded6f65-f635-4692-84a2-41cf03add100	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/material-anomaly	Report Material Anomaly Datatable
+52b42d19-01d0-41d0-aac5-a36c71015f07	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/ibc-tank	Monitor IBC Tank Datatable
+532540cf-a868-4266-9377-c43373b3f450	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/dashboard/manufacture	Dashboard get Manufacture Summary
+540e0da1-4328-476e-a56a-e713e3e9ea78	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-material-carbonate	Report Material Carbonate Export Spreadsheet
+5494cfc5-d317-49d4-b01f-9cdd10430a6d	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/auth	Auth Validate
+564181c1-ce44-4197-96ff-186cef5630c0	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-dumping	Report Dumping (Tipping Main and Other) Export Spreadsheet
+573e7c80-1f07-4ba7-b41c-824a31003eb0	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/batching-discharging	Report Batch Discharge Datatable
+58db073e-9497-48df-be34-e36a08bc0090	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/dashboard/total-user	Dashboard Total Users
+59381a14-3542-4ce4-8abc-abc67d69e675	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-tipping	Report Tipping Minor Export Spreadsheet
+5c4c2746-d0b5-4ea8-a195-f423f044fbfb	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users/update	Users Update
+5dcdfcb8-033e-4cfd-a51b-61713f6797d5	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/tipping	Report Tipping Minor Datatable
+5e393e10-5877-45d5-9156-0de363111e9c	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/select-fg-code	Select FG Code
+5efb1c39-7c4b-49ea-aec9-60d0277864be	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/group-menus/active-menu	Group Menu Active User Menu
+5fef0ae0-a526-4a53-87ec-9afe79bc4bf5	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/dashboard/manufacture	Dashboard get Manufacture Summary
+6003d50d-f451-454d-8905-aaf6c5db09b9	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-batching-discharging	Report Batch Discharge Export Spreadsheet
+6057de0d-0327-4edf-885d-631f8a5e0385	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/discharge-get-empty-preset-time-sv002	Get Discharge Line Inlet Valve
+64949a94-74df-4d08-81b3-934034fb39f7	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/export-ibc-tank	Monitor IBC Tank Export Spreadsheet
+64b7d17b-b6fb-4f09-96d9-52341ede8eb6	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/select-item-code-minor	Select Item Code Minor
+663d4aff-5ecc-466f-9578-7b12da91c911	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/dashboard/manufacture	Dashboard get Manufacture Summary
+672eeeee-ac6a-4c09-a9c9-6f145a987de7	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/ibc-tank	Monitor IBC Tank Datatable
+6829d11f-cef1-423e-a66f-67930368616f	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/dashboard/get-reconsiliate	Dashboard get Reconsiliation State
+698e113d-86bf-4a74-8e45-2ed97988493b	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-tipping	Report Tipping Minor Export Spreadsheet
+69eb3f36-f66f-41a8-8441-4e173e05af85	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/discharge-set-inlet-valve	Set Discharge Line Inlet Valve
+6af299ae-c291-4c0d-8ba0-8383bb885298	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/get-ibc-tank-detail	Monitor IBC Tank Get Detail
+6b076319-ef5e-415f-ac25-bf321c030909	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/select-discharge-line	Select Discharge Line
+6b711e99-4c03-4b17-9251-f36548fc2fae	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users/upload-photo	Users Upload photo
+6e281bb9-97c8-4aee-ae62-8487ea398516	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/enable-staging	Internal Enable Blending Staging
+7009b047-6fa7-49ea-a219-a19a6ad7e1fd	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-material-anomaly	Report Material Anomaly Export Spreadsheet
+70cdd3ab-2660-47a2-b8e3-d55e1b7ad62f	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-material-carbonate	Report Material Carbonate Export Spreadsheet
+71353e64-ead4-47aa-8605-e526800f5a43	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/discharge	Monitor Discharge Line
+71be3012-1b00-43db-9f42-0289ab7ac87b	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/export-material-anomaly	Report Material Anomaly Export Spreadsheet
+73e30c42-7d64-4b98-9d70-6a801df0eda9	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-batching-discharging	Report Batch Discharge Export Spreadsheet
+74abe460-480d-4538-8afa-4fb8e440d37a	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-tipping	Report Tipping Minor Export Spreadsheet
+75738cae-63b3-4175-8d5a-b5c3b6e2d684	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/enable-staging	Internal Enable Staging
+767f8bd3-9c4f-4ac9-8641-8e0c82404ec7	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/select-bulk-code	Select Bulk Code
+78c00ebd-6c0d-4158-9f25-a8a1e1a0a79f	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/discharge-set-empty-preset-time-sv002	Set Discharge Line Inlet Valve
+792d61e6-6cf9-4cdf-8d3e-7758c73a5d93	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-lead-time	Report Lead Time Export Spreadsheet
+79325aaf-3b8e-4eb4-afff-dba76fae5f9a	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/get-staging-info	Get Blending Staging Info
+7a9f94d5-a789-48e5-9fa4-559ba8ab447f	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/create-material-carbonate	Monitor IBC Tank Create Carbonate
+7bd72559-d5ef-4b68-a214-5af4af9c094c	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/dashboard/get-reconsiliate	Dashboard get Reconsiliation State
+7c26ad8d-cb76-453f-81d7-0dff137d1a80	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/delete-material-carbonate	Monitor IBC Tank Delete Carbonate
+80163373-5099-4052-924c-70e3c6c9aa03	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/dumping	Report Dumping (Tipping Main and Other) Datatable
+80fed313-2503-4b6f-a3ee-eac41ddd022f	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/delete-material-carbonate	Monitor IBC Tank Delete Carbonate
+846b5f09-2881-45b3-8782-dfc0674b4cc9	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/discharge-set-inlet-valve	Set Discharge Line Inlet Valve
+86f89e39-dc37-4194-a288-b4620bb75166	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/select-fg-code	Select FG Code
+87100446-0fa3-4de3-9d66-91173344b591	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/pending-job	Portal Pending Job Datatable
+8816772f-e04c-401b-864a-01c384bdc26f	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/exclude-pending-job	Exclude Pending Job
+88c5f1b9-fe87-4e50-a1bc-64cb245e9c1b	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/auth	Auth Validate
+89475306-2f32-4808-b386-1fa72ec38ec8	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/dashboard/get-reconsiliate	Dashboard get Reconsiliation State
+8ae0ea2b-db13-4ad0-8f2e-fd1729c4e7f5	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/select-item-code-minor	Select Item Code Minor
+8e051d40-3d91-418a-8369-6edcda31e399	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users/select-group-id	Users Select Group ID
+8e2b68d1-2856-4c5d-b678-643bde14432c	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/select-bulk-code	Select Bulk Code
+8f73603a-5100-4980-a729-4cc1681d4ae6	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/discharge-set-empty-preset-time-sv002	Set Discharge Line Inlet Valve
+8faf661d-8d06-4052-ae68-19690958a086	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/discharge-get-inlet-valve	Get Discharge Line Inlet Valve
+90551b2b-cac0-4087-bf35-6b8aac9d492e	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/discharge-get-inlet-valve	Get Discharge Line Inlet Valve
+90bd944e-b0c5-4bdd-8b78-409e02a992c8	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/batching-discharging	Report Batch Discharge Datatable
+91e2c912-73ec-4961-96b7-de69711944df	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/select-bulk-code	Select Bulk Code
+93d9a240-8829-4cab-b8a7-712420bdf1ef	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/set-as-new-pending-job	Set As New Pending Job
+945a4a81-7834-4319-8c6b-d8a2573b2231	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/create-material-carbonate	Monitor IBC Tank Create Carbonate
+94adb683-9df2-4f06-87ab-a3e98c3ba215	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/dumping	Report Dumping (Tipping Main and Other) Datatable
+9a4b775e-c398-4c62-b31e-37bcbd41f25a	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/export-ibc-tank	Monitor IBC Tank Export Spreadsheet
+9b867e1c-9213-4795-8cbb-4816564a4a0d	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/export-dumping	Report Dumping (Tipping Main and Other) Export Spreadsheet
+9c3ccb6e-e28e-4c64-ac3e-6ccabfc8edf0	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/dumping	Report Dumping (Tipping Main and Other) Datatable
+9fc247ac-93c9-4c5d-8833-d63ee36a5200	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/delete-material-carbonate	Monitor IBC Tank Delete Carbonate
+a08cdd8a-d172-4c00-9165-def82321b2e4	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/delete-material-anomaly	Monitor IBC Tank Delete Material Anomaly
+a0f2611c-e82b-4eb9-a592-fd7a803a8fc7	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/material-anomaly	Report Material Anomaly Datatable
+a576d7ad-ba20-4eca-a83d-bcadf189a29a	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/exclude-all-new-pending-job	Exclude All New Pending Job
+aa44f91b-cae1-4251-9fa6-30e9a397b3ed	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/batching-discharging	Report Batch Discharge Datatable
+ac95ba90-29c5-4655-9cee-6c0d6433de0a	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/get-material-carbonate	Monitor IBC Tank Get Carbonate
+ae2b1753-2845-44f8-8970-961db961e913	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/get-material-anomaly	Monitor IBC Tank Get Material Anomaly
+b0bf76f9-6052-4a16-b871-e15768ef04db	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/material-carbonate	Report Material Carbonate Datatable
+b1761bdb-a016-4697-a056-e2f2f5d104f3	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/create-material-carbonate	Monitor IBC Tank Create Carbonate
+b27d6336-db5a-40a6-82aa-3c49b731b4da	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/material-carbonate	Report Material Carbonate Datatable
+b96b74f0-cfaa-4225-a8c5-a5fba0b0b995	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/get-ibc-tank-detail	Monitor IBC Tank Get Detail
+ba02d9fe-7c8c-433d-bfe8-7431334a2ed9	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/discharge-set-empty-preset-time-sv002	Set Discharge Line Inlet Valve
+ba91cb3a-13ce-4d65-a62a-446baee457fe	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users/create	Users Create
+bb3fdaf4-c7b1-4cfa-82f0-d82131489ad7	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/discharge	Monitor Discharge Line
+be124929-e4fb-4d66-8825-26486dbf381e	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/material-carbonate	Report Material Carbonate Datatable
+c1f82625-318a-4788-946c-e5cd2c099db1	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/discharge-set-empty-preset-time-sv002	Set Discharge Line Inlet Valve
+c35c833c-fe60-401b-b406-172f97426415	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/discharge	Monitor Discharge Line
+c403fca5-35e6-4631-8490-53fc594c42e9	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/tipping	Report Tipping Minor Datatable
+c4f9149a-df17-4c4a-a624-91ce853ffb64	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/report/material-anomaly	Report Material Anomaly Datatable
+c629aded-ce4e-405f-beb4-d1b0b8864548	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/ibc-tank	Monitor IBC Tank Datatable
+c6f46ce0-d83e-49e9-83ec-0da4303fe20d	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/export-ibc-tank	Monitor IBC Tank Export Spreadsheet
+c81b5c27-47ba-4a5c-b2d8-f70b1118c357	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/tipping	Report Tipping Minor Datatable
+c86c3216-ce79-4693-b4fc-cbb60ab80c8b	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/discharge	Monitor Discharge Line
+cf71d67f-21a4-43b3-9893-d328704e7802	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/get-material-carbonate	Monitor IBC Tank Get Carbonate
+d1c9dfc8-6f7b-4cef-a6fe-4e0087f28d2e	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/select-discharge-line	Select Discharge Line
+d2129abe-cc9f-4c8e-bdfc-744f6422aadc	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal-blending/set-as-new-pending-job	Set As New Blending Pending Job
+d2a67e17-212c-4a36-866a-6aac442b4e93	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/dumping-release/get-option	Dumping Release get option
+d2f64f0b-77b4-479c-9d99-f44a7b6bdece	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/update-material-carbonate	Monitor IBC Tank Update Carbonate
+d3d4dbcc-f350-491f-9882-2b54d96c28e0	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/dashboard/get-reconsiliate	Dashboard get Reconsiliation State
+d401106f-49bb-4438-b3df-3e6e02e66909	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/auth	Auth Validate
+d6e706b5-c835-4e38-9ba4-2be7f6da25b7	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/get-ibc-tank-detail	Monitor IBC Tank Get Detail
+d893d0ae-51f7-4ee4-bc38-281c8dd0cc20	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/dashboard/total-user	Dashboard Total Users
+d8a0730a-7ddb-45ee-9b8a-bfe96f28b59f	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-material-carbonate	Report Material Carbonate Export Spreadsheet
+dc20a17b-869c-4e65-92cd-d18d32df8582	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/report/export-material-carbonate	Report Material Carbonate Export Spreadsheet
+dd6f333a-cde3-456e-8635-38fce1768553	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/report/export-batching-discharging	Report Batch Discharge Export Spreadsheet
+dfd28c69-9f65-4ca0-97ef-72ce4b833726	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/get-ibc-tank-detail	Monitor IBC Tank Get Detail
+e0d2a11e-eed5-493a-ba66-31bd6e53a269	75dc4b01-20b8-4215-acb0-cf12682ec77e	qa	/api/r/monitor/ibc-tank	Monitor IBC Tank Datatable
+e1248c25-a82f-44e6-8e99-0712f48862b3	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/delete-material-carbonate	Monitor IBC Tank Delete Carbonate
+e210d33d-e035-4e0d-aa9d-56daeabf565c	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/monitor/discharge-get-empty-preset-time-sv002	Get Discharge Line Inlet Valve
+e288fdd6-9f2a-4a70-8949-d89445a87380	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/dashboard/manufacture	Dashboard get Manufacture Summary
+eaac9dd7-1d0b-4010-a907-a6df39d30690	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/users	Users Datatable
+efbabfd0-0326-4ced-b4e3-2cd75acad1d2	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/dashboard/total-user	Dashboard Total Users
+f215c54c-50f5-4094-832e-d76427aa5a93	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/dashboard/total-user	Dashboard Total Users
+f33affbc-6246-49b5-b42f-3a34c1eda641	abb5e48f-0181-4831-b2a1-49ff5abe5e17	admin	/api/r/report/batching-discharging	Report Batch Discharge Datatable
+f6393b11-f8b9-403d-ac57-1939f4158bfe	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/monitor/get-material-anomaly	Monitor IBC Tank Get Material Anomaly
+fa93ecf3-1081-4935-8186-52b58cd592ef	951913dd-da1a-4c83-bbd8-d581b387036c	produksi	/api/r/portal/manual-staging	Manually Stage Pending Job
+fc8b2407-7fc5-4fcc-829e-49c3ca56811e	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/get-material-carbonate	Monitor IBC Tank Get Carbonate
+fce6c9c8-0c4f-436e-9b5c-d09bc5c6b5b6	cae080be-d608-483a-94cf-c03925e25657	qc	/api/r/monitor/create-material-carbonate	Monitor IBC Tank Create Carbonate
